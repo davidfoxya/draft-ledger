@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Draft Ledger — Fearless Draft Board for Coaches</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">DL</div>
+    <div>
+      <h1>Draft Ledger</h1>
+      <p>Fearless Draft board · every pick, accounted for</p>
+    </div>
+  </div>
+  <div class="actions">
+    <button id="loadSample" class="btn accent">Load SAMPLE series</button>
+    <button id="clearAll" class="btn ghost">Clear</button>
+    <button id="makeBrief" class="btn accent2">Coach brief ↓</button>
+  </div>
+</header>
+
+<section class="setup card">
+  <label>Format
+    <select id="format"><option value="3">BO3</option><option value="5" selected>BO5</option></select>
+  </label>
+  <label class="blue">Blue side <input id="blueName" value="Our Team"></label>
+  <label class="red">Red side <input id="redName" value="Opponent"></label>
+  <div class="score" id="seriesScore">0 — 0</div>
+  <div class="hint">Fearless rule: any champion picked in an earlier game is banned for both teams in every later game. Draft Ledger tracks it automatically.</div>
+</section>
+
+<nav id="gameTabs" class="tabs"></nav>
+
+<main>
+  <section class="board card">
+    <div class="board-head">
+      <h2 id="gameTitle">Game 1</h2>
+      <label>Winner
+        <select id="winner"><option value="">—</option><option value="blue">Blue</option><option value="red">Red</option></select>
+      </label>
+    </div>
+    <div class="cols">
+      <div class="col blue">
+        <h3 id="blueHead">Blue picks</h3><div id="bluePicks" class="slots"></div>
+        <h4>Bans</h4><div id="blueBans" class="slots bans"></div>
+      </div>
+      <div class="col red">
+        <h3 id="redHead">Red picks</h3><div id="redPicks" class="slots"></div>
+        <h4>Bans</h4><div id="redBans" class="slots bans"></div>
+      </div>
+    </div>
+    <div id="warnings" class="warnings"></div>
+  </section>
+
+  <aside>
+    <section class="card">
+      <h2>Fearless pool — already used</h2>
+      <div id="usedPool" class="chips"><span class="empty">Nothing picked yet. The pool is wide open.</span></div>
+      <h2 class="mt">Still available</h2>
+      <input id="poolSearch" placeholder="Search remaining champions…">
+      <div id="availPool" class="chips small"></div>
+    </section>
+
+    <section class="card">
+      <h2>Opponent signature pool</h2>
+      <p class="sub" id="sigSummary"></p>
+      <div id="sigList"></div>
+      <form id="sigForm" class="sigform">
+        <input id="sigChamp" list="champList" placeholder="Champion" required>
+        <select id="sigRole"><option>Top</option><option>Jungle</option><option>Mid</option><option>ADC</option><option>Support</option></select>
+        <select id="sigPri"><option value="3">★★★ signature</option><option value="2">★★ comfort</option><option value="1">★ pocket</option></select>
+        <button class="btn accent" type="submit">Add</button>
+      </form>
+    </section>
+  </aside>
+</main>
+
+<section class="card" id="briefCard">
+  <div class="board-head"><h2>Coach brief</h2>
+    <div><button id="copyBrief" class="btn ghost">Copy</button>
+    <button id="exportBrief" class="btn ghost">Export .txt</button></div>
+  </div>
+  <textarea id="brief" rows="16" readonly placeholder="Hit “Coach brief” and the series writes itself."></textarea>
+</section>
+
+<footer>Draft Ledger runs fully offline. No accounts, no tracking — your prep stays on this machine. Sample data is fictional and labelled SAMPLE.</footer>
+<datalist id="champList"></datalist>
+<script src="app.js"></script>
+</body>
+</html>
